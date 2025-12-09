@@ -1,0 +1,27 @@
+0000000000000000000000000000000000000000 1839970f1e7d6f61d173444f53b846e61bbe978a TosaponIn <tosapon.in2@gmail.com> 1694578217 +0700	commit (initial): BackEnd: frist_updater
+1839970f1e7d6f61d173444f53b846e61bbe978a 0450d73edc02850584b5e60e62d24ff591455b49 TosaponIn <tosapon.in2@gmail.com> 1694578384 +0700	commit: BackEnd: test_comit
+0450d73edc02850584b5e60e62d24ff591455b49 b214eb1a905f8eb16ba5fc66904b2cf3cbb8a4eb TosaponIn <tosapon.in2@gmail.com> 1694579818 +0700	commit: test2
+b214eb1a905f8eb16ba5fc66904b2cf3cbb8a4eb b214eb1a905f8eb16ba5fc66904b2cf3cbb8a4eb TosaponIn <tosapon.in2@gmail.com> 1694589964 +0700	checkout: moving from main to b214eb1a905f8eb16ba5fc66904b2cf3cbb8a4eb
+b214eb1a905f8eb16ba5fc66904b2cf3cbb8a4eb 925e6545465a79f32c19568ff1933d3221b2a660 TosaponIn <tosapon.in2@gmail.com> 1695699074 +0700	commit: FrontEnd: login, home, invoice
+925e6545465a79f32c19568ff1933d3221b2a660 977e54292c9259c232fd98abcec7f4b997161cc9 TosaponIn <tosapon.in2@gmail.com> 1695701482 +0700	commit: FrontEnd: update vertical tab
+977e54292c9259c232fd98abcec7f4b997161cc9 eecc0068dee37ab47cd60019d209702802d2046c TosaponIn <tosapon.in2@gmail.com> 1695712741 +0700	commit: FrontEnd: ขึ้นโครง datatable ของ invoice
+eecc0068dee37ab47cd60019d209702802d2046c 893114d4d96308400e4d5d5689ee300076ba4837 TosaponIn <tosapon.in2@gmail.com> 1695718354 +0700	commit: FrontEnd: CSS invoice
+893114d4d96308400e4d5d5689ee300076ba4837 8e36d151f92d4a9d2d2e2f359a074ec735f8dcd9 TosaponIn <tosapon.in2@gmail.com> 1695897314 +0700	commit: FrontEnd: update invoice & billings
+8e36d151f92d4a9d2d2e2f359a074ec735f8dcd9 cf8b3672eddb7ba66c9619ae37ec53b8cbc7df7f TosaponIn <tosapon.in2@gmail.com> 1696299851 +0700	commit: FrontEnd: invoice final & billings start
+cf8b3672eddb7ba66c9619ae37ec53b8cbc7df7f 03e7fad3ae7003db42ecb1e47e7ce8ad002fb94f TosaponIn <tosapon.in2@gmail.com> 1696329555 +0700	commit: FrontEnd: update billings
+03e7fad3ae7003db42ecb1e47e7ce8ad002fb94f 098f6ecf4b8230fca13259c446b06978058ff281 TosaponIn <tosapon.in2@gmail.com> 1696493871 +0700	commit: FrontEnd: update billings
+098f6ecf4b8230fca13259c446b06978058ff281 9ff7a172c93ac777c594c46656b11ac39fc5e4fa TosaponIn <tosapon.in2@gmail.com> 1697422589 +0700	commit: FrontEnd: update billings
+9ff7a172c93ac777c594c46656b11ac39fc5e4fa 340c8165f3c748a800878f0370cfd476cfcd7952 TosaponIn <tosapon.in2@gmail.com> 1697453719 +0700	commit: BackEnd: update pay value
+340c8165f3c748a800878f0370cfd476cfcd7952 81975109da38d886baa378c45ce7e82808fa2941 TosaponIn <tosapon.in2@gmail.com> 1697529839 +0700	commit: FrontEnd: update before executing the pdf section
+81975109da38d886baa378c45ce7e82808fa2941 a91c15c566219d8c2d1b095d9b046b390bf9e9ab TosaponIn <tosapon.in2@gmail.com> 1697611979 +0700	commit: FrontEnd: Update PDF gen part01
+a91c15c566219d8c2d1b095d9b046b390bf9e9ab 287d1108f6ccbe59f27d92ab81d4a4c58f8ad051 TosaponIn <tosapon.in2@gmail.com> 1697612862 +0700	commit: FrontEnd: Update PDF gen part02
+287d1108f6ccbe59f27d92ab81d4a4c58f8ad051 f2366ede5f7b00e4768e921f86521169ce2b891f TosaponIn <tosapon.in2@gmail.com> 1698394117 +0700	commit: FrontEnd: Update PDF gen part03
+f2366ede5f7b00e4768e921f86521169ce2b891f 20fa25c7c66c9f26beb7ac2886a97764aaab566a TosaponIn <tosapon.in2@gmail.com> 1698402576 +0700	commit: FrontEnd: Update PDF gen part04
+20fa25c7c66c9f26beb7ac2886a97764aaab566a 7b7ed61bac5f45c7eb09711807a66113d89955b8 TosaponIn <tosapon.in2@gmail.com> 1698653757 +0700	commit: Front-End: Update PDF gen part05 (PTumSignature)
+7b7ed61bac5f45c7eb09711807a66113d89955b8 209194aa160b80ae128c9e68264b560012c26988 TosaponIn <tosapon.in2@gmail.com> 1698828449 +0700	commit: BackEnd: Collect Energy Usage
+209194aa160b80ae128c9e68264b560012c26988 5219ef81cf258bf89b5ad73fbfb917cc7ee66428 TosaponIn <tosapon.in2@gmail.com> 1698829532 +0700	commit: BackEmd: Cllect Energy Usage part02
+5219ef81cf258bf89b5ad73fbfb917cc7ee66428 3bf5934b491c464500a18b11e533b61b93a928d1 TosaponIn <tosapon.in2@gmail.com> 1699433184 +0700	commit: BackEnd: TOU tariff
+3bf5934b491c464500a18b11e533b61b93a928d1 70f4e49bb5288cd2ba411b14415f533aa3fab822 TosaponIn <tosapon.in2@gmail.com> 1699439181 +0700	commit: BackEnd: TOU tariff part 2
+70f4e49bb5288cd2ba411b14415f533aa3fab822 e0b206796ae6af80ac55353b1dc30252402cb23e TosaponIn <tosapon.in2@gmail.com> 1699442748 +0700	commit: FrontEnd: PDF TOD
+e0b206796ae6af80ac55353b1dc30252402cb23e 051e450280cffeb6babf579779ff708493211fb5 TosaponIn <tosapon.in2@gmail.com> 1699510554 +0700	commit: BackEnd: electricitySales
+051e450280cffeb6babf579779ff708493211fb5 fd9e6f7850f2bcfffe3450e703f3fde20c418bc1 TosaponIn <tosapon.in2@gmail.com> 1699606900 +0700	commit: FrontEnd+BackEnd: PDF+ongridPrice+TOU

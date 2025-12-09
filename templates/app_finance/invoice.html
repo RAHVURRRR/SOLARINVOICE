@@ -1,0 +1,127 @@
+{% extends 'app_general/components/base.html' %}
+
+{% load static %}
+
+{% load custom_filters %}
+
+{% block title %}Invoice{% endblock  %}
+
+{% block links_additional %}
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+<script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js"></script>
+{% endblock  %}
+
+{% block body_class %}<body class="invoice-body">{% endblock  %}
+
+{% block user_name %}{{user_name}}{% endblock  %}
+
+{% block content %}
+    <div class="invoice-container">
+        <div class="invoice-content">
+            <h2>Finance - Invoice</h2>
+            <table id="dataTables" class="display" style="width:100%; overflow: hidden; border-radius: 5px; border: 1.5px solid #4B527E;">
+                <thead>
+                    <tr>
+                        <th>Plant Name</th>
+                        <th>Customer Name</th>
+                        <th>Invoice Number</th>
+                        <th>Billing Period</th>
+                        <th>Invoice Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Amount</th>
+                        <th>Payment Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for data in invoices_data %}
+                    <tr>
+                        <td>{{ data.plantName }}</td>
+                        <td>{{ data.customerName }}</td>
+                        <td>{{ data.invoiceNum }}</td>
+                        <td>{{ data.billingPeriod }}</td>
+                        <td>{{ data.issueDate }}</td>
+                        <td>{{ data.dueDate }}</td>
+                        <td>{{ data.totalInclVat|custom_intcomma }}</td>
+                        <td>{{ data.paymentStatus }}</td>
+                        <td>
+                            {% with invoiceNum=data.invoiceNum %}
+                            <a href="{% url 'billings' access_token invoiceNum %}" style="display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;"><img style="height: 25px; width: 25px;" src="{% static 'app_general/search-dollar.png' %}" alt="Location Icon"></a>
+                            {% endwith %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>   
+    </div>
+
+    <script>        
+        $(document).ready(function() {
+            $('#dataTables').DataTable({
+                "columnDefs": [
+                    { "orderable": false, "targets": [8] } // ไม่เรียงลำดับสำหรับคอลัมน์ที่ 8
+                ],
+                "order": [[4, 'desc']], // เรียงข้อมูลเริ่มต้นจากคอลัมน์ที่ 4 แบบเรียงจากมากไปน้อย
+                "dom": 'lfrtip', // เลือก tools ของ datatable ที่จะเเสดง
+            });
+
+            // กำหนดสไตล์ของ datatables.net
+            $('#dataTables_length select').css('background-color', '#4B527E');
+            $('#dataTables_length select').css('border', '#555555 solid 1.5px');
+            $('#dataTables_length select').css('border-radius', '5px');
+            $('#dataTables_filter input').css('border', '#555555 solid 1.5px');
+            $('#dataTables_filter input').css('background-color', '#FFFFFF');
+            $('#dataTables_info').css('color', '#555555');
+            $('#dataTables_info').css('margin-top', '20px');
+
+        });
+    </script>
+
+    <style>
+        table.dataTable {
+            background-color: #4B527E;
+            color: #555555;
+            box-shadow: 4px 4px 6px #4B527E;
+        }
+
+        table.dataTable th {
+            height: 30px;
+            color: #f8f9fa;
+            font-weight: normal;
+        }
+
+        table.dataTable td {
+            height: 50px;
+            text-align: center;
+        }
+
+        /* สีของปุ่มการเรียงข้อมูลเรียงจากน้อยไปมาก เเละมากไปน้อย*/
+        .sorting_asc,
+        .sorting_desc {
+            border-radius: 5px;
+            background-color: #322653;
+            color: #FFFFFF;
+        }
+
+        .dataTables_length label,
+        .dataTables_filter label,
+        .dataTables_filter input,
+        .dataTables_info {
+            color: #555555;
+        }
+
+        .dataTables_length select {
+            color: #FFFFFF;
+            margin-bottom: 20px;
+        }
+
+        /* สีของปุ่ม "Previous" และ "Next" */
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            border-radius: 5px;
+            margin-top: 20px;
+            margin-bottom: 50px;
+        }
+    </style>
+{% endblock  %}

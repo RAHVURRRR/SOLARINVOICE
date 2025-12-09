@@ -1,0 +1,41 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" href="{% static 'app_general/normalize.css' %}">
+    <link rel="stylesheet" href="{% static 'app_general/main.css' %}">
+</head>
+
+<body class="login-body">
+    <div class="login-container">
+        <h1>PEA ENCOM SMART SOLUTION</h1>
+        <div class="content-login-container">
+            <form id="login-form" method="post">
+                {% csrf_token %}
+                <div class="input-container">
+                    <label for="username">Username</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="input-container">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="login-bnt">LOGIN</button>
+            </form>
+        </div>
+    </div>
+    
+    {% if login_fail %}
+        <script>
+            // ตรวจสอบค่า login_fail ที่ถูกส่งมาจาก Django
+            alert("เข้าสู่ระบบไม่สำเร็จ กรุณาตรวจสอบชื่อผู้ใช้หรือรหัสผ่านของคุณ");
+        </script>
+    {% endif %}
+</body>
+
+</html>

@@ -1,0 +1,162 @@
+{% extends 'app_general/components/base.html' %}
+
+{% load static %}
+
+{% load custom_filters %}
+
+{% block title %}Billings{% endblock  %}
+
+{% block links_additional %}
+<link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.11.5/css/jquery.dataTables.css">
+<script type="text/javascript" charset="utf8" src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script type="text/javascript" charset="utf8" src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.js"></script>
+{% endblock  %}
+
+{% block body_class %}<body class="billings-body">{% endblock  %}
+
+{% block user_name %}{{user_name}}{% endblock  %}
+
+{% block content %}
+    <div class="billings-container">
+        <div class="billings-content">
+            <div class="bc-grid">
+                <div class="bc-child-head"><h2>Invoice Details: {{invoiceNum}}</h2></div><div class="bc-child-head"></div>
+                <div class="bc-child">
+                    <div class="bc-is-grid">
+                        <div class="bc-is-child-head"><h3>Invoice Summary</h3></div>
+                        <div class="bc-is-child-bnt-container">
+                            <div>
+                                <a href="{% url 'generate_invoice_pdf' invoiceNum %}" target="_blank" class="bc-is-child-bnt">
+                                    <img src="{% static 'app_general/cloud-download-alt.png' %}" alt="App Icon" class="icon-billings">INVOICE
+                                </a>
+                            </div>
+                        </div>
+                        <div class="bc-is-child">Invoice Issue Date</div><div class="bc-is-child">{{invoice_data.0.issueDate}}</div>
+                        <div class="bc-is-child">Billing Period</div><div class="bc-is-child">{{invoice_data.0.billingPeriod}}</div>
+                        <div class="bc-is-child">Due Date</div><div class="bc-is-child">{{invoice_data.0.dueDate}}</div>
+                        <div class="bc-is-child">Payment Status</div><div class="bc-is-child">{{invoice_data.0.paymentStatus}}</div>
+                        <div class="bc-is-child">Plant Name</div><div class="bc-is-child">{{invoice_data.0.plantName}}</div>
+                        <div class="bc-is-child">Customer Number</div><div class="bc-is-child">{{invoice_data.0.customerNum}}</div>
+                        <div class="bc-is-child">Tax Address</div><div class="bc-is-child">{{invoice_data.0.customerName}}</div>
+                        <!-- <div class="bc-is-child">Tax ID</div><div class="bc-is-child">{{invoice_data.0.taxID}}</div> -->
+                    </div>
+                </div>
+                <div class="bc-child">
+                    <div class="bc-as-grid">
+                        <div class="bc-as-child-head"><h3>Account Summary</h3></div>
+                        <div class="bc-as-child"><div>Electricity Charge</div><div>฿{{invoice_data.0.electricityCharge|floatformat:2|custom_intcomma}}</div></div>
+                        <div class="bc-as-child"><div>Deemed Generation</div><div>฿{{invoice_data.0.deemedGeneration|floatformat:2|custom_intcomma}}</div></div>
+                        <div class="bc-as-child"><div>Late Payment Fee</div><div>฿{{invoice_data.0.latePaymentFee|floatformat:2|custom_intcomma}}</div></div>
+                        <div class="bc-as-child"><div>Credit Available</div><div>฿{{invoice_data.0.creditAvailable|floatformat:2|custom_intcomma}}</div></div>
+                        <div class="bc-as-child"><div>Uptime Guarantee</div><div>฿{{invoice_data.0.uptimeGuarantee|floatformat:2|custom_intcomma}}</div></div>
+                        <div class="bc-as-child"><div>Invoice Total (excl. VAT)</div><div>฿{{invoice_data.0.totalExclVat|floatformat:2|custom_intcomma}}</div></div>
+                        <div class="bc-as-child"><div>VAT 7%</div><div>฿{{invoice_data.0.vatPrice|floatformat:2|custom_intcomma}}</div></div>
+                        <div class="bc-as-child-bold"><div>Invoice Total (incl. VAT)</div><div>฿{{invoice_data.0.totalInclVat|floatformat:2|custom_intcomma}}</div></div>
+                        <div class="bc-as-child-bold"><div>Paid Amount</div><div>฿{{invoice_data.0.paidAmount|floatformat:2|custom_intcomma}}</div></div>
+                        <div class="bc-as-child-last"><div>Outstanding Amount</div><div>฿{{invoice_data.0.outstandingAmount|floatformat:2|custom_intcomma}}</div></div>
+                    </div>
+                </div>
+                <div class="bc-child-low">
+                    <div class="bc-p-child-head"><h3>Payments</h3></div><div class="bc-is-child"></div>
+                    <div class="bc-p-table">
+                        <table id="dataTables" class="display" style="width:100%; overflow: hidden; border-radius: 5px; border: 1.5px solid #4B527E;">
+                            <thead>
+                                <tr>
+                                    <th>Latest Update</th>
+                                    <th>Payment Date & Time</th>
+                                    <th>Proof of Payment Amount</th>
+                                    <th>Pay for this Invoice</th>
+                                    <th>Payment Status</th>
+                                    <th>Remark</th>
+                                    <th>Proof of Payment File</th>
+                                    <th>Receipt File</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>   
+    </div>
+
+    <script>        
+        $(document).ready(function() {
+            $('#dataTables').DataTable({
+                "columnDefs": [
+                    { "orderable": false, "targets": [8] } // ไม่เรียงลำดับสำหรับคอลัมน์ที่ 8
+                ],
+                "order": [[4, 'desc']], // เรียงข้อมูลเริ่มต้นจากคอลัมน์ที่ 4 แบบเรียงจากมากไปน้อย
+                "dom": 'LFRTIP', // เลือก tools ของ datatable ที่จะเเสดง
+            });
+
+            // กำหนดสไตล์ของ datatables.net
+            $('#dataTables_length select').css('background-color', '#4B527E');
+            $('#dataTables_length select').css('border', '#555555 solid 1.5px');
+            $('#dataTables_length select').css('border-radius', '5px');
+            $('#dataTables_filter input').css('border', '#555555 solid 1.5px');
+            $('#dataTables_filter input').css('background-color', '#FFFFFF');
+            $('#dataTables_info').css('color', '#555555');
+            $('#dataTables_info').css('margin-top', '20px');
+
+        });
+    </script>
+
+    <style>
+        table.dataTable {
+            margin-bottom: 20px;
+            background-color: #4B527E;
+            color: #555555;
+            box-shadow: 4px 4px 6px #4B527E;
+        }
+
+        table.dataTable th {
+            /* height: 30px; */
+            color: #f8f9fa;
+            font-weight: normal;
+        }
+
+        table.dataTable td {
+            /* height: 50px; */
+            text-align: center;
+        }
+
+        /* สีของปุ่มการเรียงข้อมูลเรียงจากน้อยไปมาก เเละมากไปน้อย*/
+        .sorting_asc,
+        .sorting_desc {
+            border-radius: 5px;
+            background-color: #322653;
+            color: #FFFFFF;
+        }
+
+        .dataTables_length label,
+        .dataTables_filter label,
+        .dataTables_filter input,
+        .dataTables_info {
+            color: #555555;
+        }
+
+        .dataTables_length select {
+            color: #FFFFFF;
+            margin-bottom: 20px;
+        }
+
+        /* สีของปุ่ม "Previous" และ "Next" */
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            border-radius: 5px;
+            margin-top: 20px;
+            margin-bottom: 50px;
+        }
+    </style>
+{% endblock  %}

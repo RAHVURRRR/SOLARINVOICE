@@ -1,0 +1,159 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- <title>Home</title> -->
+    <title>{% block title %}{% endblock  %}</title>
+    <link rel="stylesheet" href="{% static 'app_general/normalize.css' %}">
+    <link rel="stylesheet" href="{% static 'app_general/main.css' %}">
+    {% block links_additional %}{% endblock  %}
+</head>
+
+<!-- <body class="home-body"> -->
+{% block body_class %}{% endblock  %}
+    <div id="verticalTab" class="vertical-tab">
+        <a class="tab-head">
+            <img src="{% static 'app_general/parking-322653.png' %}" alt="App Icon" class="icon-image">
+            <span class="tab-name" style="font-size: larger; font-weight: bold; font-style: italic; color: purple;">PEA</span>
+            <span class="tab-name" style="font-size: larger; font-weight: bold; font-style: italic; color: darkgreen; margin-left: -14px;">ENCOM</span>
+        </a>
+        <!-- <a class="tab-child" href="#home" style="margin-top: 30px;"> -->
+        <a class="tab-child" href="{% url 'home' access_token %}" style="margin-top: 30px;">
+            <img src="{% static 'app_general/house-user.png' %}" alt="App Icon" class="icon-image">
+            <span class="tab-name">HOME</span>
+        </a>
+        <a class="tab-child" href="#dashboard">
+            <img src="{% static 'app_general/circle-three-quarters.png' %}" alt="App Icon" class="icon-image">
+            <span class="tab-name">DASHBOARD</span>
+        </a>
+        <a class="tab-child" href="#tariff">
+            <img src="{% static 'app_general/usd-circle.png' %}" alt="App Icon" class="icon-image">
+            <span class="tab-name">TARIFF RATES</span>
+        </a>
+        <a class="tab-child" href="#finance">
+            <img src="{% static 'app_general/money-bills-simple.png' %}" alt="App Icon" class="icon-image">
+            <span class="tab-name">FINANCE</span>
+        </a>
+    </div>
+
+    <div id="verticalTabSubFinance" class="vertical-tab-sub-finance">
+        <a class="tab-head">
+            <img src="{% static 'app_general/blank.png' %}" alt="App Icon" class="icon-image-sub">
+        </a>
+        <a class="tab-blank" style="margin-top: 30px;">
+            <img src="{% static 'app_general/blank.png' %}" alt="App Icon" class="icon-image-sub">
+        </a>
+        <a class="tab-blank">
+            <img src="{% static 'app_general/blank.png' %}" alt="App Icon" class="icon-image-sub">
+        </a>
+        <a class="tab-blank">
+            <img src="{% static 'app_general/blank.png' %}" alt="App Icon" class="icon-image-sub">
+        </a>
+        <!-- <a class="tab-child" href="#invoice"> -->
+        <a class="tab-child" href="{% url 'invoice' access_token %}">
+            <img src="{% static 'app_general/file-invoice-dollar.png' %}" alt="App Icon" class="icon-image-sub">
+            <span class="tab-name-sub">INVOICE</span>
+        </a>
+        <a class="tab-child" href="#reconcile">
+            <img src="{% static 'app_general/check-circle.png' %}" alt="App Icon" class="icon-image-sub">
+            <span class="tab-name-sub">RECONCILE</span>
+        </a>
+    </div>
+
+    <script>
+        //script สำหรับการขยายเเละซ่อนส่วน vertical tab
+        document.addEventListener("DOMContentLoaded", function() {
+            const verticalTab = document.getElementById("verticalTab");
+            const tabNameElements = verticalTab.querySelectorAll(".tab-name");
+
+            //ตรวจสอบเมาส์เข้าพื้นที่ verticalTab
+            verticalTab.addEventListener("mouseenter", function() {
+                verticalTab.style.width = "205px"; //ขยายส่วน vertical tab เป็น 205px
+            });
+
+            //ตรวจสอบเมาส์ออกจากพื้นที่ verticalTab
+            verticalTab.addEventListener("mouseleave", function() {
+                verticalTab.style.width = "60px"; //ย่อส่วน vertical tab เป็น 60px
+            });
+        });
+    </script>
+
+    <script>
+        //script สำหรับการขยายเเละซ่อนส่วน vertical tab โดยอ้างอิงสถานะ sub vertical tab
+        document.addEventListener("DOMContentLoaded", function() {
+            const verticalTab = document.getElementById("verticalTab");
+            const verticalTabSubFinance = document.getElementById("verticalTabSubFinance");
+            const tabNameElements = verticalTab.querySelectorAll(".tab-name");
+
+            //ตรวจสอบเมาส์เข้าพื้นที่ verticalTabSubFinance
+            verticalTabSubFinance.addEventListener("mouseenter", function() {
+                verticalTab.style.width = "205px";  //กำหนดให้ vertical tab เป็น 205px
+            });
+
+            //ตรวจสอบเมาส์ออกจากพื้นที่ verticalTabSubFinance
+            verticalTabSubFinance.addEventListener("mouseleave", function() {
+                verticalTab.style.width = "60px"; //กำหนดให้ vertical tab เป็น 60px
+            });
+        });
+    </script>
+
+    <script>
+        //script สำหรับการขยายเเละซ่อนส่วน sub vertical tab
+        document.addEventListener("DOMContentLoaded", function() {
+            const financeTab = document.querySelector(".tab-child[href='#finance']");
+            const verticalTabSubFinance = document.getElementById("verticalTabSubFinance");
+            const verticalTab = document.getElementById("verticalTab");
+
+            //ตรวจสอบเมาส์เข้าพื้นที่ tab-child[finance]
+            financeTab.addEventListener("mouseenter", function() {
+                // financeTab.style.color = "#007bff";
+                financeTab.style.backgroundColor = "#e9ecef";
+                verticalTabSubFinance.style.width = "410px"; //ขยายส่วน sub vertical tab เป็น 410px
+            });
+
+            //ตรวจสอบเมาส์ออกจากพื้นที่ tab-child[finance]
+            financeTab.addEventListener("mouseleave", function() {
+                // financeTab.style.color = "#333";
+                financeTab.style.backgroundColor = "#e9ecef00";
+                verticalTabSubFinance.style.width = "0px";
+                //ตรวจสอบเมาส์เข้าพื้นที่ verticalTabSubFinance
+                verticalTabSubFinance.addEventListener("mouseenter", function() {
+                    // financeTab.style.color = "#007bff";
+                    financeTab.style.backgroundColor = "#e9ecef";
+                    verticalTabSubFinance.style.width = "410px";  //กำหนดให้ส่วน sub vertical tab เป็น 410px
+                });
+                //ตรวจสอบเมาส์ออกจากพื้นที่ verticalTabSubFinance
+                verticalTabSubFinance.addEventListener("mouseleave", function() {
+                    // financeTab.style.color = "#333";
+                    financeTab.style.backgroundColor = "#e9ecef00";
+                    verticalTabSubFinance.style.width = "0px"; //กำหนดให้ส่วน sub vertical tab เป็น 0px
+                });
+            });
+        });
+    </script>
+
+    <div class="header">
+        <!-- <p>{{user_name}}</p> -->
+        <p>{% block user_name %}{% endblock  %}</p>
+        <!-- <div class="icon-header">
+            <img src="{% static 'app_general/parking.png' %}" alt="App Icon" class="icon-image">
+        </div> -->
+    </div>
+
+    <div class="footer">
+        <p>© 2023 PEA ENCOM Smart Solution. All rights reserved.</p>
+        <p style="color: #e9ecef; user-select: text; cursor: default;" >Created by Tosapon Intaraumnauy</p>
+        <p>UIcons by <a href="https://www.flaticon.com/uicons">Flaticon</a></p>
+    </div>
+
+    <!-- <div class="home-content">
+        <div>ENCOM </div>
+        <div style="margin-left: 30px;">SMART SOLUTION</div>
+    </div> -->
+    {% block content %}{% endblock  %}
+
+</body>
+</html>
